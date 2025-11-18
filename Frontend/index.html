@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FOOTPREDICT</title>
+        <!-- Link to CSS file -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- Header Section -->
+        <header id="header">
+            <div class="header-content">
+                <h1>FOOTPREDICT</h1>
+
+                <h2 class="quote">
+                    “Understanding football is knowing how much each player is
+                    worth —
+                    and why. Make the best valuation using FootPredict.”
+                </h2>
+
+                <img src=".\Asset\football.png" class="ball ball-main"
+                    alt="Football">
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main>
+            <section id="player-form-section">
+                <div class="form-container">
+                    <!-- Left: Form -->
+                    <div class="form-left">
+                        <h2>Evaluate a Player</h2>
+                        <form id="evaluationForm">
+                            <div class="form-group">
+                                <label for="height">Height</label>
+                                <input type="number" id="height" name="height"
+                                    min="50" max="100"
+                                    placeholder="Enter height">
+                                <img src="./Asset/height.png" alt="Height Icon"
+                                    class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age"
+                                    min="50" max="100" placeholder="Enter age">
+                                <img src="./Asset/age.png" alt="Age Icon"
+                                    class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ball_control">Ball Control</label>
+                                <input type="number" id="ball_control"
+                                    name="ball_control" min="50" max="100"
+                                    placeholder="Enter Ball Control">
+                                <img src=".\Asset\stop-ball.png"
+                                    alt="Ball Control Icon" class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="freeKick Accuracy">Free Kick
+                                    Accuracy</label>
+                                <input type="number" id="fk_acc" name="fk_acc"
+                                    min="50" max="100"
+                                    placeholder="Enter Freekick Accuracy">
+                                <img src="./Asset/shoot.png" alt="FK Icon"
+                                    class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="defending">Defending</label>
+                                <input type="number" id="defending"
+                                    name="defending" min="50" max="100"
+                                    placeholder="Enter Defending">
+                                <img src="./Asset/blocking.png"
+                                    alt="Defending Icon" class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="passing">Passing</label>
+                                <input type="number" id="passing" name="passing"
+                                    min="50" max="100"
+                                    placeholder="Enter Passing">
+                                <img src="./Asset/passing.png"
+                                    alt="Passing Icon" class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="goalkeeping">Goalkeeping</label>
+                                <input type="number" id="goalkeeping"
+                                    name="goalkeeping" min="50" max="100"
+                                    placeholder="Enter Goalkeeping">
+                                <img src="./Asset/goalkeeping.png"
+                                    alt="Goalkeeping Icon" class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pace">Pace</label>
+                                <input type="number" id="pace" name="pace"
+                                    min="50" max="100" placeholder="Enter Pace">
+                                <img src="./Asset/pace.png" alt="Pace Icon"
+                                    class="input-icon">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="attacking">Attacking</label>
+                                <input type="number" id="attacking"
+                                    name="attacking" min="50" max="100"
+                                    placeholder="Enter Attacking">
+                                <img src="./Asset/attacking.png"
+                                    alt="Attacking Icon" class="input-icon">
+                            </div>
+
+                            <!-- Submit button as a football image -->
+                            <button type="submit" class="submit-ball">
+                                <img src=".\Asset\football.png"
+                                    alt="Evaluate">
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Predicted value -->
+                    <div class="form-right">
+                        <h2>Predicted Value</h2>
+                        <div id="predictedValue" class="value-box">
+                            $0
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Link to JS file -->
+        <script src="script.js"></script>
+    </body>
+</html>

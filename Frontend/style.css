@@ -1,0 +1,244 @@
+/* REMOVE DEFAULT MARGINS/PADDING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HEADER SECTION — fill the viewport */
+#header {
+    width: 100%;
+    height: 100vh;
+    /* full viewport height */
+    background-image: url('./Asset/Background.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    overflow: hidden;
+    /* hides anything outside the header */
+}
+
+/* HEADER CONTENT WITH SHADOW */
+.header-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.4);
+    /* semi-transparent dark overlay */
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    /* shadow effect */
+}
+
+/* MAIN TITLE */
+.header-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* QUOTE */
+.quote {
+    font-size: 1.6rem;
+    font-style: italic;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.5;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* BALL */
+.ball {
+    position: absolute;
+    width: 70px;
+    top: calc(50% + 100px);
+    /* under the quote, adjust as needed */
+    animation: leftRightMiddle 5s ease-in-out forwards;
+}
+
+/* ANIMATION: LEFT → RIGHT → MIDDLE */
+@keyframes leftRightMiddle {
+    0% {
+        left: -100px;
+        transform: translateY(0);
+    }
+
+    15% {
+        transform: translateY(-25px);
+    }
+
+    30% {
+        transform: translateY(0);
+    }
+
+    50% {
+        left: calc(100% - 70px);
+        transform: translateY(0);
+    }
+
+    65% {
+        transform: translateY(-20px);
+    }
+
+    75% {
+        transform: translateY(0);
+    }
+
+    100% {
+        left: calc(50% - 35px);
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+/* Container for left + right */
+
+/* Section title */
+.form-left h2 {
+    text-align: center;
+    /* Center the text */
+    text-transform: uppercase;
+    /* Make all letters capitalized */
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    flex-wrap: wrap;
+    /* responsive: stacks on small screens */
+}
+
+/* Left column (form) */
+.form-left {
+    flex: 1 1 500px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Right column (predicted value) */
+.form-right {
+    flex: 0 0 300px;
+    background: #f5f5f5;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Predicted value box */
+.value-box {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #222;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    text-align: center;
+}
+
+/* Keep form inputs styling */
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    flex: 1;
+    text-align: left;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.form-group input {
+    flex: 2;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.input-icon {
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+}
+
+
+/* Skill input icons */
+.input-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    /* moves up slightly */
+}
+
+/* Submit ball styling */
+.submit-ball {
+    margin-top: 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.submit-ball img {
+    width: 70px;
+    transition: transform 0.3s;
+}
+
+.submit-ball img:hover {
+    transform: scale(1.1) rotate(-10deg);
+}
+
+/* Center the submit button */
+.submit-ball {
+    display: block;
+    /* make it behave like a block element */
+    margin: 30px auto 0;
+    /* top margin + auto left/right to center */
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.submit-ball img {
+    width: 70px;
+    transition: transform 0.3s;
+}
+
+.submit-ball img:hover {
+    transform: scale(1.1) rotate(-10deg);
+}
