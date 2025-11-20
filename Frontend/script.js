@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("evaluationForm");
+    const valuebox = document.getElementById("predictedValue"); // Select the value box
 
     form.addEventListener("submit", (e) => {
         e.preventDefault(); // Prevent page reload
@@ -25,7 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
             body: JSON.stringify(playerData)
         })
         .then(res => res.json())
-        .then(data => console.log("Server response:", data))
-        .catch(err => console.error(err));
+        .then(data => {
+            console.log("Server response:", data);
+            // Update value in the DOM
+            valuebox.innerHTML = `$${data.predicted_value.toLocaleString()}`;
+        })
+        .catch(err => {
+            console.error(err);
+            valuebox.innerHTML = "<p style='color:red;'>Error fetching prediction.</p>";
+        });
     });
 });

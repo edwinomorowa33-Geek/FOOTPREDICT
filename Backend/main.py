@@ -38,15 +38,15 @@ class PlayerData(BaseModel):
 DATA_FILE = "player_data.json"
 
 @app.post("/collect-data")
-async def collect_data(player: PlayerData):
+async def collect_data(player: PlayerData):  # <-- use PlayerData here
     data = player.dict()
 
-    # Save latest data (overwrite previous)
+    # Overwrite the JSON file
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=4)
 
-    # --- Model prediction ---
-    features = np.array([[  # model expects 2D array
+    # Convert data to the format your model expects
+    features = [[
         data["height"],
         data["age"],
         data["ball_control"],
@@ -56,11 +56,19 @@ async def collect_data(player: PlayerData):
         data["goalkeeping"],
         data["pace"],
         data["attacking"]
-    ]])
+    ]]
+
+    # Make prediction
     predicted_value = model.predict(features)[0]
+    
+    predicted_value = round(predicted_value) 
 
-    # Print to Python console
-    print(f"Predicted Player Value: ${predicted_value:.2f}")
+    print("Player data saved:", DATA_FILE)
+    print("Predicted Value:", predicted_value)  # This will show in your console
 
-    # Return prediction in response (optional)
-    return {"status": "success", "received": data, "predicted_value": predicted_value}
+    return {
+        "status": "success",
+        "received": data,
+        "predicted_value": predicted_value
+    }
+    
